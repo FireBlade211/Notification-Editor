@@ -342,10 +342,22 @@
                                         </Flyout>
                                     </Button.Flyout>
                                 </Button>
-                                
+
                                 <Button Grid.RowSpan="2" Grid.Column="3" ToolTipService.ToolTip="Remove" Style="{StaticResource SubtleButtonStyle}"
-                                    x:Name="deleteButton" Visibility="Collapsed" Tag="{x:Bind}" Click="DeleteButton_Click">
+                                    x:Name="deleteButton" Visibility="Collapsed">
                                     <FontIcon Glyph="&#xE74D;" FontFamily="Segoe MDL2 Assets,Segoe Fluent Icons" />
+
+                                    <Button.Flyout>
+                                        <Flyout>
+                                            <StackPanel MaxWidth="180">
+                                                <TextBlock Text="This action cannot be undone." TextWrapping="WrapWholeWords"/>
+
+                                                <Button Style="{StaticResource DeleteButtonStyle}" Content="Delete"
+                                                         Click="DeleteButton_Click" HorizontalAlignment="Right"
+                                                        Width="72" Margin="0,8,0,0" Tag="{x:Bind}"/>
+                                            </StackPanel>
+                                        </Flyout>
+                                    </Button.Flyout>
                                 </Button>
 
                                 <VisualStateManager.VisualStateGroups>

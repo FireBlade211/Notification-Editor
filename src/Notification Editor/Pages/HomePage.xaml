@@ -292,7 +292,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Style="{StaticResource SmallHeadingTextBlockStyle}" Text="Recent files"/>
+            <TextBlock Style="{StaticResource SmallHeadingTextBlockStyle}" Text="Recent notifications"/>
 
             <ListView Grid.Row="1" ItemsSource="{x:Bind MruItems,Mode=OneWay}" xmlns:helpers="using:FireBlade.NotificationEditor.Helpers"
                       SelectionMode="None" IsItemClickEnabled="True" Margin="0,8,0,0" ItemClick="ListView_ItemClick"

@@ -20,7 +20,7 @@ Notification Editor is the sequel to my old project, [Notification Designer](Fir
 |Editing live tiles|✅|❌| - |
 |Supports full notification schema|✅|❌| - |
 |Backwards compatible|✅|❌|**Notification Editor** is built on UWP and is backwards-compatible all the way back to Windows 10, version 1507|
-|Polished|✅|❌|**Notification Editor** is overall more polished than **Notification Designer**, with a home page containing an MRU (Most Recently Used) list.|
+|Polished|✅|❌|**Notification Editor** is overall more polished than **Notification Designer**.|
 |Supports file import|✅|❌|**Notification Editor** can import existing notification payloads into the editor.|
 |Includes notification preview|✅|❌| - |
 |Supports NotificationData (toasts)|✅|❌|Notification data can be used to bind to data on toast notifications. For more info, see the **Data** tab in the *Toast Notification Editor*.|

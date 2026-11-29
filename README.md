@@ -8,7 +8,7 @@ After 4 months, it's finally here! A schema-compliant, UWP-based Windows notific
 ![Screenshot of Notification Editor home page](misc/screenshot1.png) ![Screenshot of Toast Notification Editor](misc/screenshot2.png)
 ![Screenshot of Live Tile Editor](misc/screenshot3.png)
 
-Notification Editor is the sequel to my old project, [Notification Designer](FireBlade211/Notification-Designer).
+**Notification Editor** is the sequel to my old project, [Notification Designer](https://github.com/FireBlade211/Notification-Designer).
 
 ## Compatibility
 **Notification Editor** is fully compatible down to Windows 10, version 1507 (a.k.a the first RTM release of Windows 10).

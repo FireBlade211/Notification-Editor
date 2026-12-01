@@ -307,10 +307,15 @@ namespace FireBlade.NotificationEditor.Helpers
 
             if (!string.IsNullOrEmpty(Token) && StorageApplicationPermissions.FutureAccessList.ContainsItem(Token))
             {
-                var file = await StorageApplicationPermissions.FutureAccessList.GetFileAsync(Token);
+                try
+                {
+                    var file = await StorageApplicationPermissions.FutureAccessList.GetFileAsync(Token);
 
-                if (file != null)
-                    await FileIO.WriteTextAsync(file, xml);
+                    if (file != null)
+                        await FileIO.WriteTextAsync(file, xml);
+                }
+                catch
+                { }
             }
         }
     }

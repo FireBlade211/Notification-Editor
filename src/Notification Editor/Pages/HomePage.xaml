@@ -24,7 +24,8 @@
         </Style>
     </Page.Resources>
     
-    <Grid Margin="16">
+    <Grid Margin="16" Background="Transparent" AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop" DragLeave="Grid_DragLeave"
+          DropCompleted="Grid_DropCompleted">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" x:Name="centerRow"/>
@@ -377,7 +378,19 @@
                 </ListView.ItemTemplate>
             </ListView>
         </Grid>
-        
+
+
+        <Grid Background="Transparent" Grid.RowSpan="3" Grid.ColumnSpan="2" x:Name="dropOverlay" Visibility="Collapsed">
+            <Grid Background="{ThemeResource AccentButtonBackground}" Opacity="0.75"/>
+
+            <ContentControl Foreground="{ThemeResource AccentButtonForeground}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <FontIcon Glyph="&#xF12B;" FontSize="96" x:Name="dropTypeIcon"/>
+
+                    <TextBlock Text="Drop file" Style="{StaticResource HeaderTextBlockStyle}" x:Name="dropTypeBlock"/>
+                </StackPanel>
+            </ContentControl>
+        </Grid>
 
         <!-- 
         <Grid x:Name="docsGrid" Grid.Row="1" Grid.Column="1" Margin="8,8,0,0">

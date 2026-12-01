@@ -232,6 +232,9 @@ namespace FireBlade.NotificationEditor.Pages
 
             if (e.Parameter is NotificationEditorPageNavArgs args)
             {
+                if (args.ReadOnly)
+                    saveButton.IsEnabled = false;
+
                 string xml = args.Xml;
 
                 OpenedFile = args.File;
@@ -611,6 +614,7 @@ namespace FireBlade.NotificationEditor.Pages
 
                 MruItem.Token = StorageApplicationPermissions.FutureAccessList.Add(file);
                 MruItem.Title = file.DisplayName;
+                saveButton.IsEnabled = true;
 
                 ApplicationView.GetForCurrentView().Title = file.DisplayName;
                 await MruItem.Update(XmlContent);

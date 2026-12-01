@@ -21,6 +21,8 @@ using Windows.UI.StartScreen;
 using Windows.UI.Xaml.Controls.Primitives;
 using Windows.UI.Xaml.Media;
 using Windows.UI;
+using Windows.ApplicationModel.DataTransfer;
+using Windows.UI.Popups;
 
 // The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=234238
 
@@ -342,8 +344,10 @@ namespace FireBlade.NotificationEditor.Pages
                         Content = "Live tile"
                     };
 
-                    toastButton.Click += (s, ee) => MainPage.Current.contentFrame.Navigate(typeof(ToastPage), args, new DrillInNavigationTransitionInfo());
-                    tileButton.Click += (s, ee) => MainPage.Current.contentFrame.Navigate(typeof(TilePage), args, new DrillInNavigationTransitionInfo());
+                    toastButton.Click += (s, ee) => MainPage.Current.contentFrame.Navigate(typeof(ToastPage), args,
+                        new DrillInNavigationTransitionInfo());
+                    tileButton.Click += (s, ee) => MainPage.Current.contentFrame.Navigate(typeof(TilePage), args,
+                        new DrillInNavigationTransitionInfo());
 
                     var flyout = new Flyout
                     {
@@ -372,8 +376,8 @@ namespace FireBlade.NotificationEditor.Pages
 
         private async void SaveRenameButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is FrameworkElement element && element.Parent is StackPanel p && p.FindName("renameBox") is TextBox renameBox &&
-                element.Tag is MruItem mru)
+            if (sender is FrameworkElement element && element.Parent is StackPanel p && p.FindName("renameBox")
+                is TextBox renameBox && element.Tag is MruItem mru)
             {
                 mru.Title = renameBox.Text;
 
@@ -385,7 +389,8 @@ namespace FireBlade.NotificationEditor.Pages
                     if (JumpList.IsSupported())
                     {
                         var list = await JumpList.LoadCurrentAsync();
-                        var found = list.Items.FirstOrDefault(x => Guid.TryParse(x.Arguments.Substring("mru:".Length), out Guid id) && id == mru.Id);
+                        var found = list.Items.FirstOrDefault(x =>
+                            Guid.TryParse(x.Arguments.Substring("mru:".Length), out Guid id) && id == mru.Id);
 
                         if (found != null)
                         {
@@ -396,6 +401,129 @@ namespace FireBlade.NotificationEditor.Pages
                     }
                 }
             }
+        }
+
+        private void Grid_DragOver(object sender, DragEventArgs e)
+        {
+            if (e.DataView.Contains(StandardDataFormats.Text))
+            {
+                dropTypeBlock.Text = "Drop text";
+                dropTypeIcon.Glyph = "\uE8D2";
+            }
+            else if (e.DataView.Contains(StandardDataFormats.StorageItems))
+            {
+                dropTypeBlock.Text = "Drop file";
+                dropTypeIcon.Glyph = "\uF12B";
+            }
+            else
+                return;
+
+            e.AcceptedOperation = DataPackageOperation.Copy;
+            e.DragUIOverride.Caption = "Open";
+
+            dropOverlay.Visibility = Visibility.Visible;
+        }
+
+        private async void Grid_Drop(object sender, DragEventArgs e)
+        {
+            if (e.DataView.Contains(StandardDataFormats.Text))
+            {
+                dropOverlay.Visibility = Visibility.Collapsed;
+
+                string xml = await e.DataView.GetTextAsync();
+
+                var mru = new MruItem("Dropped Notification", MruItemType.Indeterminate);
+                mru.Xml = xml;
+
+                MRUHelper.Items.Insert(0, mru);
+                await MRUHelper.CleanItems();
+
+                if (mru.Type != MruItemType.Indeterminate)
+                {
+                    var args = new NotificationEditorPageNavArgs
+                    {
+                        MruItem = mru,
+                        File = null,
+                        Xml = xml
+                    };
+
+                    if (mru.Type == MruItemType.Toast)
+                        MainPage.Current.contentFrame.Navigate(typeof(ToastPage), args,
+                            new DrillInNavigationTransitionInfo());
+                    else
+                        MainPage.Current.contentFrame.Navigate(typeof(TilePage), args,
+                            new DrillInNavigationTransitionInfo());
+                }
+                else
+                {
+                    await mru.Remove();
+                    await new MessageDialog("The type of content could not be determined.",
+                        "Drag and Drop").ShowAsync();
+                }
+            }
+            else if (e.DataView.Contains(StandardDataFormats.StorageItems))
+            {
+                var items = await e.DataView.GetStorageItemsAsync();
+                if (items.Count == 1)
+                {
+                    if (items.First() is StorageFile file)
+                    {
+                        dropOverlay.Visibility = Visibility.Collapsed;
+
+                        string xml = await FileIO.ReadTextAsync(file);
+
+                        var mru = new MruItem(file.DisplayName, MruItemType.Indeterminate);
+                        mru.Xml = xml;
+                        mru.Token = StorageApplicationPermissions.FutureAccessList.Add(file);
+
+                        MRUHelper.Items.Insert(0, mru);
+                        await MRUHelper.CleanItems();
+
+                        if (mru.Type != MruItemType.Indeterminate)
+                        {
+                            bool readOnly = file.Attributes.HasFlag(FileAttributes.ReadOnly);
+
+                            var args = new NotificationEditorPageNavArgs
+                            {
+                                MruItem = mru,
+                                File = file,
+                                Xml = xml,
+                                ReadOnly = readOnly
+                            };
+
+                            ApplicationView.GetForCurrentView().Title = readOnly ? $"{file.DisplayName} (read-only)" : file.DisplayName;
+
+                            if (mru.Type == MruItemType.Toast)
+                                MainPage.Current.contentFrame.Navigate(typeof(ToastPage), args,
+                                    new DrillInNavigationTransitionInfo());
+                            else
+                                MainPage.Current.contentFrame.Navigate(typeof(TilePage), args,
+                                    new DrillInNavigationTransitionInfo());
+                        }
+                        else
+                        {
+                            await mru.Remove();
+                            await new MessageDialog("The type of content could not be determined.",
+                                "Drag and Drop").ShowAsync();
+                        }
+                    }
+                    else
+                        await new MessageDialog("You can only drop files.", "Drag and Drop").ShowAsync();
+                }
+                else
+                    await new MessageDialog("You cannot drop more than 2 files.",
+                        "Drag and Drop").ShowAsync();
+            }
+        }
+
+        private void Grid_DragLeave(object sender, DragEventArgs e)
+        {
+            dropOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        private void Grid_DropCompleted(UIElement sender, DropCompletedEventArgs args)
+        {
+            dropOverlay.Visibility = Visibility.Collapsed;
         }
     }
 }

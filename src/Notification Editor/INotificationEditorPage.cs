@@ -22,5 +22,6 @@ namespace FireBlade.NotificationEditor
         public string Xml = string.Empty;
         public StorageFile File = null;
         public MruItem MruItem = null;
+        public bool ReadOnly = false;
     }
 }

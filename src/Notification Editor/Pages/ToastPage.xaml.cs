@@ -237,6 +237,9 @@ namespace FireBlade.NotificationEditor.Pages
 
             if (e.Parameter is NotificationEditorPageNavArgs args)
             {
+                if (args.ReadOnly)
+                    saveButton.IsEnabled = false;
+
                 string xml = args.Xml;
 
                 OpenedFile = args.File;
@@ -559,7 +562,8 @@ namespace FireBlade.NotificationEditor.Pages
                         }
                     }
 
-                snoozeDismissCheck.IsChecked = actions.GetAttribute("hint-systemCommands").Equals("snoozeAndDismiss", StringComparison.OrdinalIgnoreCase);
+                snoozeDismissCheck.IsChecked = actions.GetAttribute("hint-systemCommands").Equals("snoozeAndDismiss",
+                    StringComparison.OrdinalIgnoreCase);
 
                 UpdateXml();
             }
@@ -576,7 +580,8 @@ namespace FireBlade.NotificationEditor.Pages
                     AdaptiveGroups.Clear();
 
                     int iGroup = 0;
-                    foreach (var el in binding.ChildNodes.OfType<XmlElement>().Where(x => x.NodeName.Equals("group", StringComparison.OrdinalIgnoreCase))
+                    foreach (var el in binding.ChildNodes.OfType<XmlElement>().Where(x => x.NodeName.Equals("group",
+                        StringComparison.OrdinalIgnoreCase))
                         .ToList())
                     {
                         var group = new AdaptiveGroup
@@ -586,7 +591,8 @@ namespace FireBlade.NotificationEditor.Pages
                         };
 
                         int iSubgroup = 0;
-                        foreach (var child in el.ChildNodes.OfType<XmlElement>().Where(x => x.NodeName.Equals("subgroup", StringComparison.OrdinalIgnoreCase))
+                        foreach (var child in el.ChildNodes.OfType<XmlElement>().Where(x => x.NodeName.Equals("subgroup",
+                            StringComparison.OrdinalIgnoreCase))
                             .ToList())
                         {
                             var subgroup = new AdaptiveSubgroup
@@ -657,7 +663,8 @@ namespace FireBlade.NotificationEditor.Pages
                                 Id = int.TryParse(el.GetAttribute("id"), out int id) ? id : 0,
                                 Text = el.InnerText,
                                 Placement = el.GetAttribute("placement"),
-                                CallScenarioCenterAlign = el.GetAttribute("hint-callScenarioCenterAlign").Equals("true", StringComparison.OrdinalIgnoreCase)
+                                CallScenarioCenterAlign = el.GetAttribute("hint-callScenarioCenterAlign").Equals("true",
+                                StringComparison.OrdinalIgnoreCase)
                             });
                         else if (el.NodeName.Equals("image"))
                             ToastContent.Add(new ToastImage
@@ -1261,6 +1268,7 @@ namespace FireBlade.NotificationEditor.Pages
                 MruItem.Title = file.DisplayName;
 
                 ApplicationView.GetForCurrentView().Title = file.DisplayName;
+                saveButton.IsEnabled = true;
 
                 await MruItem.Update(XmlContent);
             }

@@ -40,7 +40,7 @@ namespace FireBlade.NotificationEditor.Pages
             if (ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 7))
                 rootGrid.BackgroundTransition = new BrushTransition();
 
-            versionBlock.Text = $"Version {Package.Current.Id.Version.Major}.{Package.Current.Id.Version.Minor}";
+            versionBlock.Text = $"version {Package.Current.Id.Version.Major}.{Package.Current.Id.Version.Minor}";
             useAcrylicToggle.IsEnabled = ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 5);
 
             InitControls();

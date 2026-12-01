@@ -137,22 +137,25 @@
                 <ScrollViewer>
                     <StackPanel Margin="0,0,0,8">
                         <Grid>
-                            <TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="Notification Editor"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource HeaderTextBlockStyle}" Text="Notification Editor"/>
+                                <TextBlock Style="{StaticResource SubheaderTextBlockStyle}" Text="version 1.0" x:Name="versionBlock"
+                                           VerticalAlignment="Bottom" Margin="8,0,0,4" Foreground="{ThemeResource SystemColorGrayTextBrush}"/>
+                            </StackPanel>
                             <HyperlinkButton Content="Edit settings file" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,0"
                                              x:Name="editFileButton" Click="EditFileButton_Click"/>
                         </Grid>
-                        <TextBlock Style="{StaticResource SubheaderTextBlockStyle}" Text="Version 1.0" x:Name="versionBlock" />
 
                         <TextBlock TextWrapping="WrapWholeWords">
                         <Bold>Notification Editor</Bold> is a schema-compliant editor for Windows toast and tile notifications.<LineBreak/><LineBreak/>
                         Copyright © FireBlade 2026
                         </TextBlock>
 
-                        <TextBox IsReadOnly="True" Header="License" AcceptsReturn="True" MinHeight="500" Margin="0,16,0,0">
-                            <TextBox.Text>
-                                <x:String xml:space="preserve">MIT License
-
-Copyright (c) 2026 FireBlade
+                        <TextBlock Style="{StaticResource PivotTitleTextBlockStyle}" Margin="0,16,0,0">MIT LICENSE</TextBlock>
+                        
+                        <TextBlock IsTextSelectionEnabled="True">
+                            <TextBlock.Text>
+                                <x:String xml:space="preserve">Copyright (c) 2026 FireBlade
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -171,14 +174,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</x:String>
-                            </TextBox.Text>
-                        </TextBox>
+                            </TextBlock.Text>
+                        </TextBlock>
 
-                        <TextBlock Margin="0,8,0,0">
-                        Dependencies &amp; references:<LineBreak/><LineBreak/>
-                        <Hyperlink NavigateUri="https://learn.microsoft.com/windows/uwp">Universal Windows Platform (UWP)</Hyperlink><LineBreak/>
-                        <Hyperlink NavigateUri="https://newtonsoft.com/json">Newtonsoft Json.NET</Hyperlink><LineBreak/>
-                        <Hyperlink NavigateUri="https://nuget.org/packages/NotificationsVisualizerLibrary">Notifications Visualizer Library</Hyperlink>
+                        <TextBlock Style="{StaticResource PivotTitleTextBlockStyle}" Margin="0,8,0,0">DEPENDENCIES &amp; REFERENCES</TextBlock>
+                        
+                        <TextBlock>
+                            <Hyperlink NavigateUri="https://learn.microsoft.com/windows/uwp">Universal Windows Platform (UWP)</Hyperlink><LineBreak/>
+                            <Hyperlink NavigateUri="https://newtonsoft.com/json">Newtonsoft Json.NET</Hyperlink><LineBreak/>
+                            <Hyperlink NavigateUri="https://nuget.org/packages/NotificationsVisualizerLibrary">Notifications Visualizer Library</Hyperlink>
                         </TextBlock>
                     </StackPanel>
                 </ScrollViewer>
